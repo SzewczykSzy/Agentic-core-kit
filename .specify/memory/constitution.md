@@ -1,50 +1,58 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+- Version change: None -> 1.0.0
+- List of modified principles:
+  - PRINCIPLE_1: [PRINCIPLE_1_NAME] -> I. Architectural Separation & Reusability
+  - PRINCIPLE_2: [PRINCIPLE_2_NAME] -> II. 100% Offline & Local-First Connectivity
+  - PRINCIPLE_3: [PRINCIPLE_3_NAME] -> III. Native Tooling & MCP Support
+  - PRINCIPLE_4: [PRINCIPLE_4_NAME] -> IV. Strong Typing and Schema Validation
+  - PRINCIPLE_5: [PRINCIPLE_5_NAME] -> V. Environment Isolation & Modern Python Standards
+- Added sections:
+  - Tech Stack & Environment Constraints
+  - Development & Quality Workflow
+- Removed sections: None
+- Templates requiring updates:
+  - C:/Users/szyme/Documents/Coding/core_libraries/agentic-core-kit/.specify/templates/plan-template.md (✅ updated)
+  - C:/Users/szyme/Documents/Coding/core_libraries/agentic-core-kit/.specify/templates/spec-template.md (✅ updated)
+  - C:/Users/szyme/Documents/Coding/core_libraries/agentic-core-kit/.specify/templates/tasks-template.md (✅ updated)
+- Follow-up TODOs: None
+-->
+
+# Agent Core Kit Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Architectural Separation & Reusability
+The project MUST maintain a strict separation between the core library code and the end-user application layer. The library core must reside in a `src-layout` structure (specifically within `src/agent_core_kit/`) and must be fully installable via `pip install -e .` or `uv` in editable mode. This ensures the library can be dynamically reused across multiple independent applications without logic pollution or tight coupling.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. 100% Offline & Local-First Connectivity
+The library MUST be 100% offline-capable and local-first. It must connect strictly to a local LM Studio instance (or compatible OpenAI-compliant local server API) and route requests dynamically based on agent roles. External API connections to cloud LLM providers are strictly prohibited.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Native Tooling & MCP Support
+The library MUST provide native support for standard Python/JSON tool execution as well as Model Context Protocol (MCP) tool discovery and calling. It must allow seamless, dynamic integration with local/external MCP servers, exposing their tools, prompts, and resources to the local models while managing the execution lifecycle.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Strong Typing and Schema Validation
+All core interfaces, configurations, agent states, messages, and tool definitions MUST be defined using Pydantic (v2) models. Schema validation must be strictly enforced at all boundaries to guarantee type safety, clear API contracts, and predictable data structures.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Environment Isolation & Modern Python Standards
+The library MUST target Python 3.14+ (or the latest stable Python 3.x supporting our dependencies) and utilize `uv` exclusively for environment isolation, virtual environment management, and dependency resolution. No legacy package managers (e.g., pip/pipenv directly, poetry) or system-level package installations are permitted.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Tech Stack & Environment Constraints
+- **Python**: Version 3.14+ utilizing modern language features.
+- **Dependency & Env Management**: `uv` exclusively.
+- **MCP Integration**: Official Anthropic `mcp` SDK.
+- **LLM Connectivity**: `openai` Python SDK (or compatible local endpoint client) pointing strictly to LM Studio.
+- **Data Parsing & Validation**: `pydantic` v2 models.
+- **Network Access**: 100% offline-capable, local-first connectivity.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development & Quality Workflow
+- **Package Layout**: Strict `src-layout` layout with library code in `src/agent_core_kit/` and tests in `tests/`.
+- **Testing**: Complete offline support for unit and integration testing. Mock frameworks or local server endpoints must be used to validate model and tool interactions.
+- **Formatting/Linting**: Auto-formatted and linted using modern tools (such as Ruff) following PEP 8.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- This constitution is the source of truth for "Agent Core Kit" design, architecture, and tech stack.
+- Any change to these principles or tech stack requirements requires amending this constitution and incrementing the version.
+- Amendments require updating this constitution document, listing the changes in the version history, and ensuring dependent templates and documentation remain in sync.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-15 | **Last Amended**: 2026-06-15

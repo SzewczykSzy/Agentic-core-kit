@@ -65,8 +65,8 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
+# [REMOVE IF UNUSED] Option 1: Single project (src-layout)
+src/[package_name]/
 ├── models/
 ├── services/
 ├── cli/
