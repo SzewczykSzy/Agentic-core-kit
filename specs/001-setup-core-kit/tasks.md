@@ -24,9 +24,9 @@
 
 **Purpose**: Project initialization, dependency declaration, and linter setup
 
-- [ ] T001 Create `pyproject.toml` file at repository root with Python 3.14+ target, uv metadata, and Hatchling build backend
-- [ ] T002 Initialize `uv` project virtual environment and install dependencies (`openai`, `mcp`, `pydantic`)
-- [ ] T003 [P] Configure Ruff linting and formatting parameters in `pyproject.toml` at repository root
+- [x] T001 Create `pyproject.toml` file at repository root with Python 3.14+ target, uv metadata, and Hatchling build backend
+- [x] T002 Initialize `uv` project virtual environment and install dependencies (`openai`, `mcp`, `pydantic`)
+- [x] T003 [P] Configure Ruff linting and formatting parameters in `pyproject.toml` at repository root
 
 ---
 
@@ -36,8 +36,8 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Create `src/my_agent_core/__init__.py` file to initialize package root
-- [ ] T005 Implement Pydantic (v2) data models (`ModelConfig`, `LLMClientConfig`, `ToolDefinition`, `ChatMessage`, `AgentState`, `AgentStepResult`) in `src/my_agent_core/schemas.py`
+- [x] T004 Create `src/my_agent_core/__init__.py` file to initialize package root
+- [x] T005 Implement Pydantic (v2) data models (`ModelConfig`, `LLMClientConfig`, `ToolDefinition`, `ChatMessage`, `AgentState`, `AgentStepResult`) in `src/my_agent_core/schemas.py`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -51,12 +51,12 @@
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] Create unit test suite for LocalLLMClient in `tests/unit/test_client.py` using mock OpenAI responses
+- [x] T006 [P] [US1] Create unit test suite for LocalLLMClient in `tests/unit/test_client.py` using mock OpenAI responses
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] Implement LocalLLMClient wrapping openai.AsyncOpenAI client with role routing in `src/my_agent_core/client.py`
-- [ ] T008 [US1] Run client unit tests in `tests/unit/test_client.py` and verify all tests pass
+- [x] T007 [US1] Implement LocalLLMClient wrapping openai.AsyncOpenAI client with role routing in `src/my_agent_core/client.py`
+- [x] T008 [US1] Run client unit tests in `tests/unit/test_client.py` and verify all tests pass
 
 **Checkpoint**: User Story 1 is fully functional and testable independently.
 
@@ -70,12 +70,12 @@
 
 ### Tests for User Story 2
 
-- [ ] T009 [P] [US2] Create unit test suite for MCP client in `tests/unit/test_mcp_client.py` using mock stdio transports
+- [x] T009 [P] [US2] Create unit test suite for MCP client in `tests/unit/test_mcp_client.py` using mock stdio transports
 
 ### Implementation for User Story 2
 
-- [ ] T010 [US2] Implement MCPConnector class supporting stdio and SSE transport protocols in `src/my_agent_core/mcp_client.py`
-- [ ] T011 [US2] Run MCP client unit tests in `tests/unit/test_mcp_client.py` and verify all tests pass
+- [x] T010 [US2] Implement MCPConnector class supporting stdio and SSE transport protocols in `src/my_agent_core/mcp_client.py`
+- [x] T011 [US2] Run MCP client unit tests in `tests/unit/test_mcp_client.py` and verify all tests pass
 
 **Checkpoint**: User Story 2 is fully functional and testable independently.
 
@@ -89,13 +89,13 @@
 
 ### Tests for User Story 3
 
-- [ ] T012 [P] [US3] Create integration test suite for the ReAct loop and tool execution in `tests/integration/test_agent_flow.py`
+- [x] T012 [P] [US3] Create integration test suite for the ReAct loop and tool execution in `tests/integration/test_agent_flow.py`
 
 ### Implementation for User Story 3
 
-- [ ] T013 [US3] Implement BaseAgent with ReAct loop, XML action block parsing, and tool execution dispatch in `src/my_agent_core/agent.py`
-- [ ] T014 [US3] Export key public API classes in package file `src/my_agent_core/__init__.py`
-- [ ] T015 [US3] Run agent integration tests in `tests/integration/test_agent_flow.py` and verify all tests pass
+- [x] T013 [US3] Implement BaseAgent with ReAct loop, XML action block parsing, and tool execution dispatch in `src/my_agent_core/agent.py`
+- [x] T014 [US3] Export key public API classes in package file `src/my_agent_core/__init__.py`
+- [x] T015 [US3] Run agent integration tests in `tests/integration/test_agent_flow.py` and verify all tests pass
 
 **Checkpoint**: All user stories are independently functional and integrated.
 
@@ -105,10 +105,10 @@
 
 **Purpose**: Provide usage examples, packaging checks, and final verification
 
-- [ ] T016 [P] Create an end-to-end demo script in `examples/e2e_demo.py` demonstrating client setup, tool registration, and running agent ReAct loop
-- [ ] T017 Verify package installation in editable mode using `uv pip install -e .` at repository root
-- [ ] T018 [P] Add developer guides, install instructions, and API references to `README.md` at repository root
-- [ ] T019 Run complete test suite and code linting/formatting checks at repository root
+- [x] T016 [P] Create an end-to-end demo script in `examples/e2e_demo.py` demonstrating client setup, tool registration, and running agent ReAct loop
+- [x] T017 Verify package installation in editable mode using `uv pip install -e .` at repository root
+- [x] T018 [P] Add developer guides, install instructions, and API references to `README.md` at repository root
+- [x] T019 Run complete test suite and code linting/formatting checks at repository root
 
 ---
 
